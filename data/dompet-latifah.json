@@ -1,0 +1,79 @@
+{
+  "transactions": [],
+  "banks": [
+    {
+      "id": "bank_bca_main",
+      "bankCode": "BCA",
+      "bankName": "Bank Central Asia (BCA)",
+      "accountMask": "**** 4821",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#0060AF"
+    },
+    {
+      "id": "bank_bni_main",
+      "bankCode": "BNI",
+      "bankName": "Bank Negara Indonesia (BNI)",
+      "accountMask": "**** 3318",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#F15A22"
+    },
+    {
+      "id": "bank_bri_main",
+      "bankCode": "BRI",
+      "bankName": "Bank Rakyat Indonesia (BRI)",
+      "accountMask": "**** 6042",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#00529C"
+    },
+    {
+      "id": "bank_bsi_savings",
+      "bankCode": "BSI",
+      "bankName": "Bank Syariah Indonesia (BSI)",
+      "accountMask": "**** 7730",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#00A39D"
+    },
+    {
+      "id": "bank_gopay_daily",
+      "bankCode": "GOPAY",
+      "bankName": "GoPay",
+      "accountMask": "0812-****-9104",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#00AA13"
+    },
+    {
+      "id": "bank_shopeepay_daily",
+      "bankCode": "SHOPEEPAY",
+      "bankName": "ShopeePay",
+      "accountMask": "0812-****-9104",
+      "holderName": "Latifah",
+      "balance": 0,
+      "autoSyncDaily": false,
+      "lastSyncAt": "2026-12-07T15:42:41.246Z",
+      "accentColor": "#EE4D2D"
+    }
+  ],
+  "cashBalance": 0,
+  "rules": [],
+  "budgets": {
+    "monthlyLimit": 5000000,
+    "categoryLimits": {}
+  },
+  "lastAutoSyncDate": "2026-12-07",
+  "lastGlobalSyncAt": "2026-12-07T15:42:41.246Z"
+}
