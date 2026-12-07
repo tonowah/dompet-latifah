@@ -129,7 +129,7 @@ export function CategoryDonutChart({
   return (
     <section
       aria-label="Ringkasan Grafik Lingkaran"
-      className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between"
+      className="bg-white border border-[#D8E5DB] rounded-xl p-5 flex flex-col justify-between"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
@@ -141,7 +141,7 @@ export function CategoryDonutChart({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-[#EAF2EC] rounded-lg">
           <button
             type="button"
             onClick={() => setMode('expense')}
@@ -203,7 +203,7 @@ export function CategoryDonutChart({
                   cy={size / 2}
                   r={radius}
                   fill="none"
-                  stroke="#F1F5F9"
+                  stroke="#EAF2EC"
                   strokeWidth={strokeWidth}
                 />
                 {arcs.map((arc) => {
@@ -291,7 +291,7 @@ export function CategoryDonutChart({
                   }}
                   className={`w-full py-2 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 text-left transition-colors ${
                     mode === 'expense' && onSelectCategory ? 'cursor-pointer' : 'cursor-default'
-                  } ${isSelected || isHovered ? 'bg-slate-50' : ''}`}
+                  } ${isSelected || isHovered ? 'bg-[#F2F7F3]' : ''}`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span

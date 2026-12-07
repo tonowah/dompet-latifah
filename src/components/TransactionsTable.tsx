@@ -146,7 +146,7 @@ export function TransactionsTable({
   return (
     <section
       aria-label="Daftar Transaksi"
-      className="bg-white border border-slate-200 rounded-xl p-5"
+      className="bg-white border border-[#D8E5DB] rounded-xl p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
@@ -165,7 +165,7 @@ export function TransactionsTable({
             <button
               type="button"
               onClick={onClearCategory}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-800 bg-teal-50 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-green-800 bg-green-50 hover:bg-green-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Reset filter: {selectedCategory}</span>
               <X className="w-3.5 h-3.5" />
@@ -187,7 +187,7 @@ export function TransactionsTable({
             type="button"
             onClick={handleExportCsv}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-[#EAF2EC] hover:bg-[#DCE7DF] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Unduh CSV</span>
@@ -197,7 +197,7 @@ export function TransactionsTable({
             <button
               type="button"
               onClick={onViewAll}
-              className="px-3 py-1.5 text-xs font-medium text-teal-700 hover:text-teal-800 hover:bg-teal-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium text-green-700 hover:text-green-800 hover:bg-green-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Lihat semua
             </button>
@@ -207,7 +207,7 @@ export function TransactionsTable({
 
       {/* Automatic Grouping Switcher + Filters */}
       <div className="flex flex-wrap items-center gap-2.5 mb-4">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-[#EAF2EC] rounded-lg overflow-x-auto">
           {(
             [
               { id: 'list', label: 'Kronologis' },
@@ -241,11 +241,11 @@ export function TransactionsTable({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari uraian, kategori, atau sumber dana..."
-            className="w-full h-9 pl-8 pr-3 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600"
+            className="w-full h-9 pl-8 pr-3 text-xs bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-green-700"
           />
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-[#EAF2EC] rounded-lg">
           {(['all', 'expense', 'income'] as const).map((t) => (
             <button
               key={t}
@@ -262,7 +262,7 @@ export function TransactionsTable({
           ))}
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-[#EAF2EC] rounded-lg">
           {(['all', 'cash', 'bank'] as const).map((f) => (
             <button
               key={f}
@@ -288,7 +288,7 @@ export function TransactionsTable({
                 if (onClearCategory && selectedCategory) onClearCategory();
                 setCategoryFilter(e.target.value);
               }}
-              className="h-9 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-teal-600"
+              className="h-9 px-2.5 text-xs bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-700 focus:outline-none focus:border-green-700"
             >
               <option value="all">Semua Kategori</option>
               {allCategories.map((c) => (
@@ -302,7 +302,7 @@ export function TransactionsTable({
               aria-label="Filter rekening"
               value={bankFilter}
               onChange={(e) => setBankFilter(e.target.value)}
-              className="h-9 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:border-teal-600"
+              className="h-9 px-2.5 text-xs bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-700 focus:outline-none focus:border-green-700"
             >
               <option value="all">Semua Rekening</option>
               {banks.map((b) => (

@@ -187,7 +187,7 @@ export function BankingHubView({
   return (
     <div className="space-y-6">
       {/* Connected Bank Accounts */}
-      <section className="bg-white border border-slate-200 rounded-xl p-5">
+      <section className="bg-white border border-[#D8E5DB] rounded-xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
@@ -202,7 +202,7 @@ export function BankingHubView({
               type="button"
               onClick={() => handleSync(undefined)}
               disabled={syncingId !== null}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-green-700 hover:bg-green-800 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncingId === 'all' ? 'animate-spin' : ''}`} />
               <span>{syncingId === 'all' ? 'Menyinkronkan...' : 'Sinkronkan Semua'}</span>
@@ -210,7 +210,7 @@ export function BankingHubView({
             <button
               type="button"
               onClick={() => setShowConnectForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-[#EAF2EC] hover:bg-[#DCE7DF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Hubungkan Rekening</span>
@@ -219,8 +219,8 @@ export function BankingHubView({
         </div>
 
         {syncNotice && (
-          <div className="mb-4 px-3.5 py-2.5 bg-teal-50 border border-teal-200 rounded-lg text-xs text-teal-900 flex items-center gap-2">
-            <Check className="w-4 h-4 text-teal-700 shrink-0" />
+          <div className="mb-4 px-3.5 py-2.5 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 flex items-center gap-2">
+            <Check className="w-4 h-4 text-green-700 shrink-0" />
             <span>{syncNotice}</span>
           </div>
         )}
@@ -228,7 +228,7 @@ export function BankingHubView({
         {showConnectForm && (
           <form
             onSubmit={handleConnectSubmit}
-            className="mb-5 p-4 bg-slate-50 border border-slate-200 rounded-lg grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+            className="mb-5 p-4 bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -275,7 +275,7 @@ export function BankingHubView({
               <button
                 type="submit"
                 disabled={connecting}
-                className="flex-1 h-9 px-3 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer whitespace-nowrap"
+                className="flex-1 h-9 px-3 text-xs font-semibold text-white bg-green-700 hover:bg-green-800 rounded-lg cursor-pointer whitespace-nowrap"
               >
                 {connecting ? 'Menyambungkan...' : 'Simpan Koneksi'}
               </button>
@@ -334,7 +334,7 @@ export function BankingHubView({
                     type="checkbox"
                     checked={bank.autoSyncDaily}
                     onChange={(e) => onToggleBankAutoSync(bank.id, e.target.checked)}
-                    className="w-4 h-4 accent-teal-700 rounded cursor-pointer"
+                    className="w-4 h-4 accent-green-700 rounded cursor-pointer"
                   />
                   <span>Auto-sync harian</span>
                 </label>
@@ -344,7 +344,7 @@ export function BankingHubView({
                     type="button"
                     onClick={() => handleSync(bank.id)}
                     disabled={syncingId !== null}
-                    className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-[#EAF2EC] hover:bg-[#DCE7DF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {syncingId === bank.id ? 'Sinkron...' : 'Tarik Mutasi'}
                   </button>
@@ -367,11 +367,11 @@ export function BankingHubView({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* CSV / Text Bank Statement Import */}
-        <section className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+        <section className="bg-white border border-[#D8E5DB] rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-teal-700" />
+                <FileSpreadsheet className="w-4 h-4 text-green-700" />
                 <h2 className="text-base font-semibold text-slate-900">
                   Impor Mutasi Bank (CSV / Teks)
                 </h2>
@@ -379,7 +379,7 @@ export function BankingHubView({
               <button
                 type="button"
                 onClick={() => setRawMutationText(SAMPLE_MUTASI)}
-                className="text-xs font-medium text-teal-700 hover:text-teal-800 cursor-pointer whitespace-nowrap"
+                className="text-xs font-medium text-green-700 hover:text-green-800 cursor-pointer whitespace-nowrap"
               >
                 Isi contoh mutasi
               </button>
@@ -393,7 +393,7 @@ export function BankingHubView({
                 aria-label="Rekening tujuan impor"
                 value={importBankId || banks[0]?.id || ''}
                 onChange={(e) => setImportBankId(e.target.value)}
-                className="h-9 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800"
+                className="h-9 px-2.5 text-xs bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-800"
               >
                 {banks.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -402,7 +402,7 @@ export function BankingHubView({
                 ))}
               </select>
 
-              <label className="h-9 px-3 inline-flex items-center text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer transition-colors">
+              <label className="h-9 px-3 inline-flex items-center text-xs font-medium text-slate-700 bg-[#EAF2EC] hover:bg-[#DCE7DF] rounded-lg cursor-pointer transition-colors">
                 <span>Pilih File CSV</span>
                 <input
                   type="file"
@@ -418,7 +418,7 @@ export function BankingHubView({
               value={rawMutationText}
               onChange={(e) => setRawMutationText(e.target.value)}
               placeholder="Contoh format:&#10;07/12/2026,QRIS KOPI KENANGAN,28000,DB&#10;07/12/2026,TRANSFER MASUK KLIEN,500000,CR"
-              className="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-teal-600"
+              className="w-full p-3 text-xs font-mono bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-green-700"
             />
 
             {parsedPreview.length > 0 && (
@@ -460,7 +460,7 @@ export function BankingHubView({
               type="button"
               onClick={handleImportSubmit}
               disabled={importing || parsedPreview.length === 0}
-              className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-semibold text-white bg-green-700 hover:bg-green-800 disabled:opacity-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {importing ? 'Mengimpor...' : `Impor ${parsedPreview.length || ''} Mutasi`}
             </button>
@@ -468,10 +468,10 @@ export function BankingHubView({
         </section>
 
         {/* Automatic Daily & Monthly Rules */}
-        <section className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+        <section className="bg-white border border-[#D8E5DB] rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <CalendarClock className="w-4 h-4 text-teal-700" />
+              <CalendarClock className="w-4 h-4 text-green-700" />
               <h2 className="text-base font-semibold text-slate-900">
                 Pencatatan Otomatis Harian & Bulanan
               </h2>
@@ -482,7 +482,7 @@ export function BankingHubView({
 
             <form
               onSubmit={handleCreateRule}
-              className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-2.5 mb-4"
+              className="p-3.5 bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg space-y-2.5 mb-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <input
@@ -490,7 +490,7 @@ export function BankingHubView({
                   value={ruleDesc}
                   onChange={(e) => setRuleDesc(e.target.value)}
                   placeholder="Uraian rutin (cth: Tabungan Harian)"
-                  className="h-9 px-3 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
+                  className="h-9 px-3 text-xs bg-white border border-[#D8E5DB] rounded-lg text-slate-900 focus:outline-none focus:border-green-700"
                 />
                 <input
                   type="text"
@@ -498,7 +498,7 @@ export function BankingHubView({
                   value={ruleNominal}
                   onChange={(e) => setRuleNominal(formatCountingDigits(e.target.value))}
                   placeholder="Nominal Rp (cth: 50.000)"
-                  className="h-9 px-3 text-xs font-mono tabular-nums bg-white border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-teal-600"
+                  className="h-9 px-3 text-xs font-mono tabular-nums bg-white border border-[#D8E5DB] rounded-lg text-slate-900 focus:outline-none focus:border-green-700"
                 />
               </div>
 
@@ -551,7 +551,7 @@ export function BankingHubView({
                 <button
                   type="submit"
                   disabled={creatingRule}
-                  className="h-9 px-3.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-9 px-3.5 text-xs font-semibold text-white bg-green-700 hover:bg-green-800 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Tambah Jadwal
                 </button>
@@ -598,7 +598,7 @@ export function BankingHubView({
                         checked={rule.active}
                         onChange={(e) => onToggleRule(rule.id, e.target.checked)}
                         aria-label={`Aktifkan aturan ${rule.description}`}
-                        className="w-4 h-4 accent-teal-700 cursor-pointer"
+                        className="w-4 h-4 accent-green-700 cursor-pointer"
                       />
                       <button
                         type="button"

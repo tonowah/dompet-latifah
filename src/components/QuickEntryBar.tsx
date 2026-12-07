@@ -116,7 +116,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
   return (
     <section
       aria-label="Pencatatan Harian"
-      className="bg-white border border-slate-200 rounded-xl p-5"
+      className="bg-white border border-[#D8E5DB] rounded-xl p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
@@ -172,18 +172,18 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
               if (errorMsg) setErrorMsg(null);
             }}
             placeholder="Contoh: Beli makan siang, Bayar listrik, Terima gaji, Penjualan..."
-            className="w-full h-11 px-3.5 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-colors"
+            className="w-full h-11 px-3.5 text-sm bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-700/20 focus:border-green-700 transition-colors"
           />
         </div>
 
         {/* Baris 2 (Di bawah Uraian): Bar Manual Pemasukan/Pengeluaran, Kategori, Nominal, Sumber Dana & Tanggal */}
-        <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div className="pt-3 border-t border-[#E6EFE8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           {/* Jenis: Pengeluaran / Pemasukan */}
           <div className="lg:col-span-3">
             <span className="block text-xs font-medium text-slate-700 mb-1.5">
               Jenis Transaksi
             </span>
-            <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg h-10">
+            <div className="grid grid-cols-2 gap-1 p-1 bg-[#EAF2EC] rounded-lg h-10">
               <button
                 type="button"
                 onClick={() => {
@@ -283,7 +283,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
                   });
                 }}
                 placeholder="25.000"
-                className="w-full h-10 pl-9 pr-3 text-sm font-mono tabular-nums bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-colors"
+                className="w-full h-10 pl-9 pr-3 text-sm font-mono tabular-nums bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-700/20 focus:border-green-700 transition-colors"
               />
             </div>
           </div>
@@ -293,7 +293,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
             <span className="block text-xs font-medium text-slate-700 mb-1.5">
               Sumber Dana
             </span>
-            <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg h-10">
+            <div className="grid grid-cols-2 gap-1 p-1 bg-[#EAF2EC] rounded-lg h-10">
               <button
                 type="button"
                 onClick={() => setFundingType('cash')}
@@ -311,7 +311,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
                 onClick={() => setFundingType('bank')}
                 className={`inline-flex items-center justify-center gap-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   fundingType === 'bank'
-                    ? 'bg-white text-teal-800 shadow-xs'
+                    ? 'bg-white text-green-800 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -333,7 +333,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
               id="quick-category"
               value={effectiveCategory}
               onChange={(e) => setManualCategory(e.target.value)}
-              className="w-full h-10 px-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:bg-white focus:outline-none focus:border-teal-600 cursor-pointer"
+              className="w-full h-10 px-2.5 text-xs bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-800 focus:bg-white focus:outline-none focus:border-green-700 cursor-pointer"
             >
               {categoryOptions.map((cat) => (
                 <option key={cat.name} value={cat.name}>
@@ -348,7 +348,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full h-10 px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="w-full h-10 px-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-green-700 hover:bg-green-800 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{submitting ? 'Menyimpan...' : 'Catat'}</span>
@@ -366,7 +366,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
                   aria-label="Pilih rekening bank"
                   value={activeBankId}
                   onChange={(e) => setBankId(e.target.value)}
-                  className="h-8 px-2.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-md text-teal-800 focus:outline-none focus:border-teal-600 cursor-pointer"
+                  className="h-8 px-2.5 text-xs font-medium bg-[#F4F8F5] border border-[#D8E5DB] rounded-md text-green-800 focus:outline-none focus:border-green-700 cursor-pointer"
                 >
                   {banks.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -384,7 +384,7 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="h-8 px-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-md text-slate-700 focus:outline-none focus:border-teal-600 cursor-pointer"
+                className="h-8 px-2 text-xs font-mono bg-[#F4F8F5] border border-[#D8E5DB] rounded-md text-slate-700 focus:outline-none focus:border-green-700 cursor-pointer"
               />
             </label>
           </div>

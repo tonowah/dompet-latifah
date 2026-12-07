@@ -7,6 +7,7 @@ import {
   type Transaction,
 } from '../lib/finance';
 import { downloadFinancialPdfReport } from '../lib/pdfReport';
+import { DompetLatifahLogo } from './DompetLatifahLogo';
 
 interface PdfReportModalProps {
   open: boolean;
@@ -77,20 +78,17 @@ export function PdfReportModal({
           {/* KOP SURAT BERWARNA MERAH YANG MENARIK */}
           <div className="bg-gradient-to-r from-red-800 via-red-700 to-rose-700 text-white px-6 sm:px-8 py-6 border-b-4 border-red-950">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <div
-                  aria-hidden="true"
-                  className="w-1.5 h-14 bg-amber-300 rounded-full shrink-0 mt-0.5"
-                />
+              <div className="flex items-center gap-3.5">
+                <DompetLatifahLogo size={48} variant="crimson" />
                 <div>
-                  <div className="text-2xl font-display font-bold tracking-tight">
+                  <div className="text-2xl font-display font-bold tracking-tight leading-tight">
                     DOMPET LATIFAH
                   </div>
                   <div className="text-xs sm:text-sm text-red-100 mt-0.5">
                     Laporan Keuangan Lengkap, Pengelompokan Transaksi & Analisa Arus Kas
                   </div>
-                  <div className="text-[11px] text-red-200 mt-1">
-                    Pencatatan Harian Otomatis · Sumber Dana Cash & Bank
+                  <div className="text-[11px] font-medium text-amber-200 mt-1 tracking-wide">
+                    Prinsip: Transparan · Akuntabel · Amanah
                   </div>
                 </div>
               </div>

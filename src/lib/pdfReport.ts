@@ -32,26 +32,45 @@ export function downloadFinancialPdfReport(
   doc.setFillColor(127, 29, 29); // #7F1D1D
   doc.rect(0, 34, pageWidth, 2.2, 'F');
 
-  // Subtle decorative warm gold accent line
-  doc.setFillColor(253, 224, 71); // #FDE047
-  doc.rect(marginX, 9.5, 2.5, 16, 'F');
+  // DL Logo badge inside Kop Surat (left of DOMPET LATIFAH)
+  doc.setFillColor(127, 29, 29); // #7F1D1D
+  doc.setDrawColor(252, 165, 165); // soft crimson-pink border
+  doc.setLineWidth(0.35);
+  doc.roundedRect(marginX, 7.5, 17, 17, 3, 3, 'FD');
+
+  // Monogram D & L inside the badge
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11.5);
+  doc.setTextColor(255, 255, 255);
+  doc.text('D', marginX + 3.4, 17.5);
+  doc.setTextColor(252, 211, 77); // #FCD34D gold
+  doc.text('L', marginX + 9.4, 17.5);
+
+  // Three principle pillar bars inside bottom of badge
+  doc.setFillColor(255, 255, 255);
+  doc.rect(marginX + 3.2, 20.6, 3.1, 0.9, 'F');
+  doc.rect(marginX + 6.95, 20.6, 3.1, 0.9, 'F');
+  doc.setFillColor(252, 211, 77);
+  doc.rect(marginX + 10.7, 20.6, 3.1, 0.9, 'F');
 
   // Left brand title inside Kop
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(19);
-  doc.text('DOMPET LATIFAH', marginX + 6, 15.5);
+  doc.setFontSize(18.5);
+  doc.text('DOMPET LATIFAH', marginX + 21, 14.5);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.5);
+  doc.setFontSize(9);
   doc.setTextColor(254, 226, 226);
   doc.text(
     'Laporan Keuangan Lengkap, Pengelompokan Transaksi & Analisa Arus Kas',
-    marginX + 6,
-    21.5
+    marginX + 21,
+    20.2
   );
+  doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
-  doc.text('Pencatatan Harian Otomatis · Sumber Dana Cash & Bank', marginX + 6, 26.5);
+  doc.setTextColor(254, 240, 138); // warm amber-yellow
+  doc.text('Prinsip: Transparan · Akuntabel · Amanah', marginX + 21, 25.4);
 
   // Right metadata inside Kop
   doc.setTextColor(255, 255, 255);

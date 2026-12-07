@@ -158,7 +158,7 @@ export function MonthlyExpenseChart({
   return (
     <section
       aria-label="Visualisasi Grafik Pengeluaran Bulanan"
-      className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between"
+      className="bg-white border border-[#D8E5DB] rounded-xl p-5 flex flex-col justify-between"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
@@ -172,7 +172,7 @@ export function MonthlyExpenseChart({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-[#EAF2EC] rounded-lg">
           <button
             type="button"
             onClick={() => {
@@ -228,7 +228,7 @@ export function MonthlyExpenseChart({
                   y1={y}
                   x2={chartW - padRight}
                   y2={y}
-                  stroke="#F1F5F9"
+                  stroke="#EAF2EC"
                   strokeWidth={1}
                 />
                 <text
@@ -253,7 +253,7 @@ export function MonthlyExpenseChart({
                     y1={padTop + innerH * (1 - dailyData.avgDaily / dailyData.maxVal)}
                     x2={chartW - padRight}
                     y2={padTop + innerH * (1 - dailyData.avgDaily / dailyData.maxVal)}
-                    stroke="#0F766E"
+                    stroke="#15803D"
                     strokeWidth={1.25}
                     strokeDasharray="4 4"
                     opacity={0.65}
@@ -289,7 +289,7 @@ export function MonthlyExpenseChart({
                       y={padTop}
                       width={slotW}
                       height={innerH}
-                      fill={isHovered ? '#F8FAFC' : 'transparent'}
+                      fill={isHovered ? '#F2F7F3' : 'transparent'}
                     />
                     <rect
                       x={x}
@@ -299,10 +299,10 @@ export function MonthlyExpenseChart({
                       rx={2}
                       fill={
                         bucket.expense === 0
-                          ? '#E2E8F0'
+                          ? '#DCE7DF'
                           : isOverPace
                             ? '#DC2626'
-                            : '#0D9488'
+                            : '#4D7C0F'
                       }
                       opacity={hoveredIndex !== null && !isHovered ? 0.45 : 1}
                       className="transition-opacity duration-150"
@@ -363,7 +363,7 @@ export function MonthlyExpenseChart({
                     width={slotW - 8}
                     height={innerH}
                     rx={4}
-                    fill={isHovered ? '#F8FAFC' : 'transparent'}
+                    fill={isHovered ? '#F2F7F3' : 'transparent'}
                   />
                   {/* Income bar */}
                   <rect
@@ -459,7 +459,7 @@ export function MonthlyExpenseChart({
               {view === 'daily' ? (
                 <>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-xs bg-teal-600 inline-block" />
+                    <span className="w-2.5 h-2.5 rounded-xs bg-lime-700 inline-block" />
                     Pengeluaran harian
                   </span>
                   <span className="inline-flex items-center gap-1.5">
@@ -493,7 +493,7 @@ export function MonthlyExpenseChart({
       </div>
 
       {/* Monthly Budget Progress Bar */}
-      <div className="mt-4 pt-4 border-t border-slate-100">
+      <div className="mt-4 pt-4 border-t border-[#E6EFE8]">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <div className="flex items-center gap-2 text-xs">
             <span className="font-medium text-slate-700">Anggaran Pengeluaran {monthLabel}</span>
@@ -507,13 +507,13 @@ export function MonthlyExpenseChart({
                     inputMode="numeric"
                     value={budgetDraft}
                     onChange={(e) => setBudgetDraft(formatCountingDigits(e.target.value))}
-                    className="w-28 px-2 py-0.5 text-xs font-mono tabular-nums border border-teal-600 rounded bg-white text-slate-900 focus:outline-none"
+                    className="w-28 px-2 py-0.5 text-xs font-mono tabular-nums border border-green-700 rounded bg-white text-slate-900 focus:outline-none"
                     aria-label="Batas anggaran bulanan"
                   />
                   <button
                     type="button"
                     onClick={saveBudgetLimit}
-                    className="p-1 text-teal-700 hover:text-teal-900 cursor-pointer"
+                    className="p-1 text-green-700 hover:text-green-900 cursor-pointer"
                     title="Simpan batas anggaran"
                   >
                     <Check className="w-3.5 h-3.5" />
@@ -526,7 +526,7 @@ export function MonthlyExpenseChart({
                     setBudgetDraft(formatCountingDigits(String(budgets.monthlyLimit)));
                     setEditingBudget(true);
                   }}
-                  className="inline-flex items-center gap-1 text-slate-800 font-medium hover:text-teal-700 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-slate-800 font-medium hover:text-green-700 cursor-pointer"
                 >
                   <span>{formatRupiah(budgets.monthlyLimit)}</span>
                   <Pencil className="w-3 h-3 text-slate-400" />
@@ -540,21 +540,21 @@ export function MonthlyExpenseChart({
                 ? 'text-red-600'
                 : budgetUsagePct >= 75
                   ? 'text-amber-600'
-                  : 'text-teal-700'
+                  : 'text-green-700'
             }`}
           >
             {budgetUsagePct}% terpakai
           </span>
         </div>
 
-        <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+        <div className="w-full h-2 bg-[#EAF2EC] rounded-full overflow-hidden">
           <div
             className={`h-full transition-all duration-300 ${
               budgetUsagePct >= 95
                 ? 'bg-red-600'
                 : budgetUsagePct >= 75
                   ? 'bg-amber-500'
-                  : 'bg-teal-600'
+                  : 'bg-green-700'
             }`}
             style={{ width: `${budgetUsagePct}%` }}
           />

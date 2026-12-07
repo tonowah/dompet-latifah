@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BankingHubView } from './components/BankingHubView';
 import { CategoryDonutChart } from './components/CategoryDonutChart';
+import { DompetLatifahLogo } from './components/DompetLatifahLogo';
 import { MonthlyExpenseChart } from './components/MonthlyExpenseChart';
 import { PdfReportModal } from './components/PdfReportModal';
 import { QuickEntryBar } from './components/QuickEntryBar';
@@ -313,20 +314,28 @@ export default function App() {
     navItems.find((n) => n.id === activeTab)?.label ?? 'Ringkasan';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div className="min-h-screen bg-[#F2F7F3] text-[#0F2419] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 bg-white border-r border-slate-200 flex-col justify-between">
+      <aside className="hidden lg:flex w-64 shrink-0 bg-white border-r border-[#D8E5DB] flex-col justify-between">
         <div>
-          <div className="h-16 px-6 flex items-center border-b border-slate-100">
+          <div className="h-16 px-5 flex items-center border-b border-[#E6EFE8]">
             <a
               href="#top"
               onClick={(e) => {
                 e.preventDefault();
                 setActiveTab('overview');
               }}
-              className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+              className="flex items-center gap-2.5 min-w-0 group"
             >
-              dompet Latifah
+              <DompetLatifahLogo size={36} />
+              <div className="min-w-0">
+                <div className="font-display text-base font-bold tracking-tight text-slate-900 leading-tight whitespace-nowrap">
+                  dompet Latifah
+                </div>
+                <div className="text-[10px] font-medium text-green-700 tracking-wide whitespace-nowrap mt-0.5">
+                  Transparan · Akuntabel · Amanah
+                </div>
+              </div>
             </a>
           </div>
 
@@ -341,11 +350,11 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full px-3.5 py-2.5 rounded-lg flex items-center gap-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-teal-50 text-teal-800'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-green-50 text-green-800'
+                      : 'text-slate-600 hover:bg-[#F2F7F3] hover:text-slate-900'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-teal-700' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-green-700' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -353,10 +362,10 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-100 space-y-3">
+        <div className="p-4 border-t border-[#E6EFE8] space-y-3">
           <div className="flex items-center gap-3">
             {avatarFailed ? (
-              <div className="w-9 h-9 rounded-full bg-teal-700 text-white text-xs font-semibold flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-green-700 text-white text-xs font-semibold flex items-center justify-center shrink-0">
                 LA
               </div>
             ) : (
@@ -365,7 +374,7 @@ export default function App() {
                 alt="Foto profil Latifah"
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarFailed(true)}
-                className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
+                className="w-9 h-9 rounded-full object-cover border border-[#D8E5DB] shrink-0"
               />
             )}
             <div className="min-w-0">
@@ -376,7 +385,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6EFE8] text-[11px]">
             <button
               type="button"
               onClick={() => handleResetLedger('empty')}
@@ -388,7 +397,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleResetLedger('sample')}
-              className="text-teal-700 hover:text-teal-800 cursor-pointer"
+              className="text-green-700 hover:text-green-800 cursor-pointer"
             >
               Isi data contoh
             </button>
@@ -403,12 +412,20 @@ export default function App() {
             className="fixed inset-0 bg-slate-900/30"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-50 w-64 bg-white h-full border-r border-slate-200 flex flex-col justify-between p-4">
+          <div className="relative z-50 w-64 bg-white h-full border-r border-[#D8E5DB] flex flex-col justify-between p-4">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <span className="font-display text-lg font-bold text-slate-900">
-                  dompet Latifah
-                </span>
+              <div className="flex items-center justify-between pb-4 border-b border-[#E6EFE8] gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <DompetLatifahLogo size={32} />
+                  <div className="min-w-0">
+                    <div className="font-display text-base font-bold text-slate-900 leading-tight truncate">
+                      dompet Latifah
+                    </div>
+                    <div className="text-[9.5px] font-medium text-green-700 truncate mt-0.5">
+                      Transparan · Akuntabel · Amanah
+                    </div>
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
@@ -431,7 +448,7 @@ export default function App() {
                         setMobileMenuOpen(false);
                       }}
                       className={`w-full px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm font-medium ${
-                        active ? 'bg-teal-50 text-teal-800' : 'text-slate-600'
+                        active ? 'bg-green-50 text-green-800' : 'text-slate-600'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -441,7 +458,7 @@ export default function App() {
                 })}
               </nav>
             </div>
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div className="pt-3 border-t border-[#E6EFE8] flex items-center justify-between text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -458,7 +475,7 @@ export default function App() {
                   void handleResetLedger('sample');
                   setMobileMenuOpen(false);
                 }}
-                className="text-teal-700 font-medium"
+                className="text-green-700 font-medium"
               >
                 Data contoh
               </button>
@@ -470,7 +487,7 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="h-16 bg-white/95 backdrop-blur-xs border-b border-[#D8E5DB] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -481,8 +498,9 @@ export default function App() {
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="lg:hidden font-display font-bold text-slate-900 whitespace-nowrap shrink-0">
-                dompet Latifah
+              <span className="lg:hidden inline-flex items-center gap-2 font-display font-bold text-slate-900 whitespace-nowrap shrink-0">
+                <DompetLatifahLogo size={26} />
+                <span>dompet Latifah</span>
               </span>
               <span className="lg:hidden text-slate-300" aria-hidden="true">/</span>
               <h1 className="font-display text-base font-semibold text-slate-900 truncate">
@@ -499,7 +517,7 @@ export default function App() {
                 setSelectedMonth(e.target.value);
                 setSelectedCategory(null);
               }}
-              className="h-9 px-3 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-teal-600 cursor-pointer"
+              className="h-9 px-3 text-xs font-medium bg-[#F4F8F5] border border-[#D8E5DB] rounded-lg text-slate-800 focus:outline-none focus:border-green-700 cursor-pointer"
             >
               {availableMonths.map((ym) => (
                 <option key={ym} value={ym}>
@@ -522,12 +540,12 @@ export default function App() {
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto space-y-6">
           {autoNotice && (
-            <div className="px-4 py-2.5 bg-teal-50 border border-teal-200 rounded-lg text-xs text-teal-900 flex items-center justify-between gap-2">
+            <div className="px-4 py-2.5 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 flex items-center justify-between gap-2">
               <span>{autoNotice}</span>
               <button
                 type="button"
                 onClick={() => setAutoNotice(null)}
-                className="text-teal-700 hover:text-teal-900 cursor-pointer"
+                className="text-green-700 hover:text-green-900 cursor-pointer"
                 aria-label="Tutup pemberitahuan"
               >
                 <X className="w-3.5 h-3.5" />
@@ -537,29 +555,29 @@ export default function App() {
 
           {loading ? (
             <div className="space-y-6" aria-busy="true">
-              <div className="h-32 bg-white border border-slate-200 rounded-xl animate-pulse" />
+              <div className="h-32 bg-white border border-[#D8E5DB] rounded-xl animate-pulse" />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[1, 2, 3, 4].map((i) => (
                   <div
                     key={i}
-                    className="h-24 bg-white border border-slate-200 rounded-xl animate-pulse"
+                    className="h-24 bg-white border border-[#D8E5DB] rounded-xl animate-pulse"
                   />
                 ))}
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="h-80 bg-white border border-slate-200 rounded-xl animate-pulse" />
-                <div className="h-80 bg-white border border-slate-200 rounded-xl animate-pulse" />
+                <div className="h-80 bg-white border border-[#D8E5DB] rounded-xl animate-pulse" />
+                <div className="h-80 bg-white border border-[#D8E5DB] rounded-xl animate-pulse" />
               </div>
             </div>
           ) : error || !ledger ? (
-            <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+            <div className="bg-white border border-[#D8E5DB] rounded-xl p-8 text-center">
               <p className="text-sm font-medium text-red-600">
                 {error ?? 'Gagal memuat data.'}
               </p>
               <button
                 type="button"
                 onClick={() => void fetchLedger()}
-                className="mt-3 px-4 py-2 text-xs font-semibold text-white bg-teal-700 rounded-lg cursor-pointer"
+                className="mt-3 px-4 py-2 text-xs font-semibold text-white bg-green-700 rounded-lg cursor-pointer"
               >
                 Coba Lagi
               </button>
@@ -577,7 +595,7 @@ export default function App() {
                     aria-label="Ringkasan Angka Keuangan"
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
                   >
-                    <div className="bg-white border border-slate-200 rounded-xl p-4">
+                    <div className="bg-white border border-[#D8E5DB] rounded-xl p-4">
                       <div className="flex items-center justify-between gap-2">
                         <div className="text-xs font-medium text-slate-500">
                           Sumber Dana · Cash (Tunai)
@@ -594,7 +612,7 @@ export default function App() {
                               setEditingCash(true);
                             }}
                             title="Atur saldo Cash"
-                            className="p-1 text-slate-400 hover:text-teal-700 rounded cursor-pointer"
+                            className="p-1 text-slate-400 hover:text-green-700 rounded cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -609,13 +627,13 @@ export default function App() {
                             onChange={(e) => setCashDraft(formatCountingDigits(e.target.value))}
                             placeholder="0"
                             aria-label="Atur saldo Cash"
-                            className="w-full h-8 px-2.5 text-sm font-mono tabular-nums border border-teal-600 rounded-md bg-white text-slate-900 focus:outline-none"
+                            className="w-full h-8 px-2.5 text-sm font-mono tabular-nums border border-green-700 rounded-md bg-white text-slate-900 focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => void handleSaveCashBalance()}
                             title="Simpan saldo Cash"
-                            className="h-8 px-2 text-white bg-teal-700 hover:bg-teal-800 rounded-md cursor-pointer shrink-0"
+                            className="h-8 px-2 text-white bg-green-700 hover:bg-green-800 rounded-md cursor-pointer shrink-0"
                           >
                             <Check className="w-3.5 h-3.5" />
                           </button>
@@ -630,7 +648,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="bg-white border border-slate-200 rounded-xl p-4">
+                    <div className="bg-white border border-[#D8E5DB] rounded-xl p-4">
                       <div className="text-xs font-medium text-slate-500">
                         Sumber Dana · Bank
                       </div>
@@ -642,7 +660,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="bg-white border border-slate-200 rounded-xl p-4">
+                    <div className="bg-white border border-[#D8E5DB] rounded-xl p-4">
                       <div className="text-xs font-medium text-slate-500">
                         Pemasukan · {monthLabel}
                       </div>
@@ -654,7 +672,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="bg-white border border-slate-200 rounded-xl p-4">
+                    <div className="bg-white border border-[#D8E5DB] rounded-xl p-4">
                       <div className="text-xs font-medium text-slate-500">
                         Pengeluaran · {monthLabel}
                       </div>
@@ -739,7 +757,7 @@ export default function App() {
               {activeTab === 'reports' && (
                 <div className="space-y-6">
                   {/* Automatic Financial Analysis + Print PDF CTA */}
-                  <section className="bg-white border border-slate-200 rounded-xl p-5">
+                  <section className="bg-white border border-[#D8E5DB] rounded-xl p-5">
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                       <div>
                         <h2 className="text-base font-semibold text-slate-900">
@@ -763,7 +781,7 @@ export default function App() {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-700">
+                      <div className="p-4 rounded-lg bg-[#F4F8F5] border border-[#D8E5DB] space-y-2 text-xs text-slate-700">
                         <div className="font-semibold text-slate-900">Ringkasan Analisa</div>
                         {financialAnalysis.insights.map((line, i) => (
                           <p key={`i-${i}`} className="leading-relaxed">
@@ -802,7 +820,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <section className="bg-white border border-slate-200 rounded-xl p-5">
+                  <section className="bg-white border border-[#D8E5DB] rounded-xl p-5">
                     <div className="mb-4">
                       <h2 className="text-base font-semibold text-slate-900">
                         Perbandingan Pengeluaran per Kategori · {monthLabel}
