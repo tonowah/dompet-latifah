@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   Building2,
+  Check,
   FileText,
   LayoutDashboard,
   ListOrdered,
   Menu,
+  Pencil,
   RotateCcw,
   X,
 } from 'lucide-react';
@@ -18,8 +20,10 @@ import { TransactionsTable } from './components/TransactionsTable';
 import {
   INDONESIAN_MONTHS,
   buildFinancialAnalysis,
+  formatCountingDigits,
   formatRupiah,
   getJakartaDateString,
+  parseNominalInput,
   type FundingType,
   type LedgerState,
   type TransactionType,
@@ -52,6 +56,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [pdfModalOpen, setPdfModalOpen] = useState(false);
+  const [editingCash, setEditingCash] = useState(false);
+  const [cashDraft, setCashDraft] = useState('');
 
   const fetchLedger = useCallback(async () => {
     try {
@@ -318,6 +324,18 @@ export default function App() {
     });
     const data = (await res.json()) as { state?: LedgerState };
     if (res.ok && data.state) setLedger(data.state);
+  }
+
+  async function handleSaveCashBalance() {
+    const numeric = parseNominalInput(cashDraft);
+    const res = await fetch('/api/cash', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ balance: Math.max(0, numeric) }),
+    });
+    const data = (await res.json()) as { state?: LedgerState };
+    if (res.ok && data.state) setLedger(data.state);
+    setEditingCash(false);
   }
 
   async function handleResetLedger(mode: 'empty' | 'sample') {
@@ -615,12 +633,53 @@ export default function App() {
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
                   >
                     <div className="bg-white border border-slate-200 rounded-xl p-4">
-                      <div className="text-xs font-medium text-slate-500">
-                        Sumber Dana · Cash (Tunai)
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-xs font-medium text-slate-500">
+                          Sumber Dana · Cash (Tunai)
+                        </div>
+                        {!editingCash && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCashDraft(
+                                kpis.cashBalance > 0
+                                  ? formatCountingDigits(String(Math.round(kpis.cashBalance)))
+                                  : ''
+                              );
+                              setEditingCash(true);
+                            }}
+                            title="Atur saldo Cash"
+                            className="p-1 text-slate-400 hover:text-teal-700 rounded cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
-                      <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1.5">
-                        {formatRupiah(kpis.cashBalance)}
-                      </div>
+                      {editingCash ? (
+                        <div className="mt-1.5 flex items-center gap-1.5">
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            value={cashDraft}
+                            onChange={(e) => setCashDraft(formatCountingDigits(e.target.value))}
+                            placeholder="0"
+                            aria-label="Atur saldo Cash"
+                            className="w-full h-8 px-2.5 text-sm font-mono tabular-nums border border-teal-600 rounded-md bg-white text-slate-900 focus:outline-none"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => void handleSaveCashBalance()}
+                            title="Simpan saldo Cash"
+                            className="h-8 px-2 text-white bg-teal-700 hover:bg-teal-800 rounded-md cursor-pointer shrink-0"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="text-xl font-bold font-mono tabular-nums text-slate-900 mt-1.5">
+                          {formatRupiah(kpis.cashBalance)}
+                        </div>
+                      )}
                       <div className="text-xs text-slate-500 mt-1">
                         Dompet tunai harian
                       </div>

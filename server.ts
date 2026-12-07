@@ -606,12 +606,12 @@ function applyBalanceDelta(
   const sign = type === 'income' ? 1 : -1;
   const factor = reverse ? -1 : 1;
   if (fundingType === 'cash' || bankId === 'cash') {
-    state.cashBalance = Math.max(0, state.cashBalance + sign * factor * amount);
+    state.cashBalance = state.cashBalance + sign * factor * amount;
     return;
   }
   const bank = state.banks.find((b) => b.id === bankId);
   if (!bank) return;
-  bank.balance = Math.max(0, bank.balance + sign * factor * amount);
+  bank.balance = bank.balance + sign * factor * amount;
 }
 
 const DAILY_BANK_MUTATION_TEMPLATES: Array<{
@@ -664,14 +664,20 @@ const DAILY_BANK_MUTATION_TEMPLATES: Array<{
   },
 ];
 
-function syncBankMutations(state: LedgerState, targetBankId?: string): number {
+function syncBankMutations(
+  state: LedgerState,
+  targetBankId?: string,
+  onlyAutoEnabled = false
+): number {
   const today = getJakartaDateString();
   const time = getJakartaTimeString();
   let added = 0;
 
   const targetBanks = targetBankId
     ? state.banks.filter((b) => b.id === targetBankId)
-    : state.banks.filter((b) => b.autoSyncDaily);
+    : onlyAutoEnabled
+      ? state.banks.filter((b) => b.autoSyncDaily)
+      : state.banks;
 
   for (const bank of targetBanks) {
     // Pick 1-2 deterministic non-duplicate templates for today
@@ -753,7 +759,7 @@ function runDailyAutoSync(state: LedgerState): number {
 
   // 2. If date rolled over since last auto sync, sync auto-enabled banks once
   if (state.lastAutoSyncDate !== today) {
-    postedCount += syncBankMutations(state);
+    postedCount += syncBankMutations(state, undefined, true);
     state.lastAutoSyncDate = today;
   }
 

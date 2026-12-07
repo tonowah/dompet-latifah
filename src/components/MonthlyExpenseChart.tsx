@@ -317,7 +317,9 @@ export function MonthlyExpenseChart({
                       />
                     )}
                     {/* X-axis tick labels every 5 days */}
-                    {(bucket.day === 1 || bucket.day % 5 === 0 || bucket.day === count) && (
+                    {(bucket.day === 1 ||
+                      bucket.day === count ||
+                      (bucket.day % 5 === 0 && bucket.day < count - 1)) && (
                       <text
                         x={x + barW / 2}
                         y={chartH - 10}

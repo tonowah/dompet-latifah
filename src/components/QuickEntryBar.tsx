@@ -237,6 +237,29 @@ export function QuickEntryBar({ banks, onSubmit }: QuickEntryBarProps) {
                 type="text"
                 inputMode="numeric"
                 value={nominalRaw}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Backspace') return;
+                  const input = e.currentTarget;
+                  const start = input.selectionStart ?? 0;
+                  const end = input.selectionEnd ?? 0;
+                  if (start === end && start > 1 && nominalRaw[start - 1] === '.') {
+                    e.preventDefault();
+                    const before = nominalRaw.slice(0, start - 2);
+                    const after = nominalRaw.slice(start);
+                    const digitsBefore = before.replace(/[^\d]/g, '').length;
+                    const formatted = formatCountingDigits(before + after);
+                    setNominalRaw(formatted);
+                    requestAnimationFrame(() => {
+                      let pos = 0;
+                      let seenDigits = 0;
+                      while (pos < formatted.length && seenDigits < digitsBefore) {
+                        if (/\d/.test(formatted[pos])) seenDigits += 1;
+                        pos += 1;
+                      }
+                      input.setSelectionRange(pos, pos);
+                    });
+                  }
+                }}
                 onChange={(e) => {
                   const input = e.target;
                   const rawValue = input.value;
