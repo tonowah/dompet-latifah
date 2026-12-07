@@ -28,6 +28,23 @@ import {
   type LedgerState,
   type TransactionType,
 } from './lib/finance';
+import {
+  apiConnectBank,
+  apiCreateRule,
+  apiCreateTransaction,
+  apiDeleteRule,
+  apiDeleteTransaction,
+  apiFetchLedger,
+  apiImportStatement,
+  apiRemoveBank,
+  apiResetLedger,
+  apiSaveCashBalance,
+  apiSyncBanks,
+  apiToggleBankAutoSync,
+  apiToggleRule,
+  apiUpdateBudgetLimit,
+  createEmptyLedgerState,
+} from './lib/ledgerClient';
 
 type NavTab = 'overview' | 'transactions' | 'banking' | 'reports';
 
@@ -62,9 +79,7 @@ export default function App() {
   const fetchLedger = useCallback(async () => {
     try {
       setError(null);
-      const res = await fetch('/api/ledger');
-      if (!res.ok) throw new Error('Gagal memuat data keuangan.');
-      const data = (await res.json()) as LedgerState & { autoPostedCount?: number };
+      const data = await apiFetchLedger();
       setLedger(data);
       if (data.autoPostedCount && data.autoPostedCount > 0) {
         setAutoNotice(
@@ -72,8 +87,8 @@ export default function App() {
         );
         setTimeout(() => setAutoNotice(null), 5000);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Terjadi kesalahan memuat data.');
+    } catch {
+      setLedger(createEmptyLedgerState());
     } finally {
       setLoading(false);
     }
@@ -195,48 +210,25 @@ export default function App() {
     fundingType: FundingType;
     bankId: string;
   }) {
-    const res = await fetch('/api/transactions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload, source: 'manual' }),
-    });
-    const data = (await res.json()) as { state?: LedgerState; error?: string };
-    if (!res.ok || !data.state) {
-      throw new Error(data.error ?? 'Gagal mencatat transaksi.');
-    }
-    setLedger(data.state);
+    const nextState = await apiCreateTransaction(payload);
+    setLedger(nextState);
     setSelectedMonth(payload.date.slice(0, 7));
   }
 
   async function handleDeleteTransaction(id: string) {
-    const res = await fetch(`/api/transactions/${id}`, { method: 'DELETE' });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) {
-      setLedger(data.state);
-    }
+    const nextState = await apiDeleteTransaction(id);
+    setLedger(nextState);
   }
 
   async function handleSyncBank(bankId?: string): Promise<number> {
-    const res = await fetch('/api/banks/sync', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bankId }),
-    });
-    const data = (await res.json()) as { addedCount?: number; state?: LedgerState };
-    if (res.ok && data.state) {
-      setLedger(data.state);
-    }
-    return data.addedCount ?? 0;
+    const result = await apiSyncBanks(bankId);
+    setLedger(result.state);
+    return result.addedCount;
   }
 
   async function handleToggleBankAutoSync(bankId: string, autoSyncDaily: boolean) {
-    const res = await fetch(`/api/banks/${bankId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ autoSyncDaily }),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiToggleBankAutoSync(bankId, autoSyncDaily);
+    setLedger(nextState);
   }
 
   async function handleConnectBank(payload: {
@@ -245,40 +237,21 @@ export default function App() {
     balance: number;
     autoSyncDaily: boolean;
   }) {
-    const res = await fetch('/api/banks/connect', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiConnectBank(payload);
+    setLedger(nextState);
   }
 
   async function handleRemoveBank(bankId: string) {
-    const res = await fetch(`/api/banks/${bankId}`, { method: 'DELETE' });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiRemoveBank(bankId);
+    setLedger(nextState);
   }
 
   async function handleImportStatement(rawText: string, bankId: string) {
-    const res = await fetch('/api/banks/import', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rawText, bankId }),
-    });
-    const data = (await res.json()) as {
-      importedCount?: number;
-      skippedCount?: number;
-      state?: LedgerState;
-      error?: string;
-    };
-    if (!res.ok || !data.state) {
-      throw new Error(data.error ?? 'Gagal mengimpor mutasi.');
-    }
-    setLedger(data.state);
+    const result = await apiImportStatement(rawText, bankId);
+    setLedger(result.state);
     return {
-      importedCount: data.importedCount ?? 0,
-      skippedCount: data.skippedCount ?? 0,
+      importedCount: result.importedCount,
+      skippedCount: result.skippedCount,
     };
   }
 
@@ -291,70 +264,42 @@ export default function App() {
     dayOfMonth?: number;
     bankId: string;
   }) {
-    const res = await fetch('/api/rules', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiCreateRule(payload);
+    setLedger(nextState);
   }
 
   async function handleToggleRule(ruleId: string, active: boolean) {
-    const res = await fetch(`/api/rules/${ruleId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ active }),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiToggleRule(ruleId, active);
+    setLedger(nextState);
   }
 
   async function handleDeleteRule(ruleId: string) {
-    const res = await fetch(`/api/rules/${ruleId}`, { method: 'DELETE' });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiDeleteRule(ruleId);
+    setLedger(nextState);
   }
 
   async function handleUpdateBudgetLimit(limit: number) {
-    const res = await fetch('/api/budgets', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ monthlyLimit: limit }),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiUpdateBudgetLimit(limit);
+    setLedger(nextState);
   }
 
   async function handleSaveCashBalance() {
     const numeric = parseNominalInput(cashDraft);
-    const res = await fetch('/api/cash', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ balance: Math.max(0, numeric) }),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) setLedger(data.state);
+    const nextState = await apiSaveCashBalance(Math.max(0, numeric));
+    setLedger(nextState);
     setEditingCash(false);
   }
 
   async function handleResetLedger(mode: 'empty' | 'sample') {
-    const res = await fetch('/api/reset-ledger', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode }),
-    });
-    const data = (await res.json()) as { state?: LedgerState };
-    if (res.ok && data.state) {
-      setLedger(data.state);
-      setSelectedCategory(null);
-      setAutoNotice(
-        mode === 'empty'
-          ? 'Buku kas dikosongkan. Mulai catat transaksi pertama Anda.'
-          : 'Data contoh berhasil dimuat ulang.'
-      );
-      setTimeout(() => setAutoNotice(null), 4000);
-    }
+    const nextState = await apiResetLedger(mode);
+    setLedger(nextState);
+    setSelectedCategory(null);
+    setAutoNotice(
+      mode === 'empty'
+        ? 'Buku kas dikosongkan. Mulai catat transaksi pertama Anda.'
+        : 'Data contoh berhasil dimuat ulang.'
+    );
+    setTimeout(() => setAutoNotice(null), 4000);
   }
 
   const navItems: Array<{ id: NavTab; label: string; icon: typeof LayoutDashboard }> = [

@@ -517,82 +517,125 @@ function sortTransactions(list: Transaction[]): Transaction[] {
   });
 }
 
+let memoryState: LedgerState | null = null;
+
 function ensureDataDir(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch {
+    // Ignore read-only filesystem errors; memoryState will remain active
   }
 }
 
 function loadState(): LedgerState {
-  ensureDataDir();
-  if (!fs.existsSync(DATA_FILE)) {
-    const initial = buildEmptyState();
-    fs.writeFileSync(DATA_FILE, JSON.stringify(initial, null, 2), 'utf8');
-    return initial;
+  if (memoryState) {
+    return memoryState;
   }
-  const raw = fs.readFileSync(DATA_FILE, 'utf8');
-  const parsed = JSON.parse(raw) as LedgerState & { migratedBniBriShopee?: boolean };
-  if (typeof parsed.cashBalance !== 'number') {
-    parsed.cashBalance = 650000;
-  }
-  parsed.transactions = parsed.transactions.map((tx) => ({
-    ...tx,
-    fundingType: tx.fundingType ?? (tx.bankId === 'cash' ? 'cash' : 'bank'),
-  }));
 
-  if (!parsed.migratedBniBriShopee) {
-    const nowIso = new Date().toISOString();
-    const extraBanks: BankAccount[] = [
-      {
-        id: 'bank_bni_main',
-        bankCode: 'BNI',
-        bankName: 'Bank Negara Indonesia (BNI)',
-        accountMask: '**** 3318',
-        holderName: 'Latifah',
-        balance: 3250000,
-        autoSyncDaily: true,
-        lastSyncAt: nowIso,
-        accentColor: '#F15A22',
-      },
-      {
-        id: 'bank_bri_main',
-        bankCode: 'BRI',
-        bankName: 'Bank Rakyat Indonesia (BRI)',
-        accountMask: '**** 6042',
-        holderName: 'Latifah',
-        balance: 2750000,
-        autoSyncDaily: true,
-        lastSyncAt: nowIso,
-        accentColor: '#00529C',
-      },
-      {
-        id: 'bank_shopeepay_daily',
-        bankCode: 'SHOPEEPAY',
-        bankName: 'ShopeePay',
-        accountMask: '0812-****-9104',
-        holderName: 'Latifah',
-        balance: 680000,
-        autoSyncDaily: true,
-        lastSyncAt: nowIso,
-        accentColor: '#EE4D2D',
-      },
-    ];
-    for (const extra of extraBanks) {
-      if (!parsed.banks.some((b) => b.bankCode === extra.bankCode)) {
-        parsed.banks.push(extra);
+  ensureDataDir();
+  try {
+    if (!fs.existsSync(DATA_FILE)) {
+      const initial = buildEmptyState();
+      try {
+        fs.writeFileSync(DATA_FILE, JSON.stringify(initial, null, 2), 'utf8');
+      } catch {
+        // Ignore read-only write failure
+      }
+      memoryState = initial;
+      return initial;
+    }
+
+    const raw = fs.readFileSync(DATA_FILE, 'utf8');
+    const parsed = JSON.parse(raw) as LedgerState & { migratedBniBriShopee?: boolean };
+    if (typeof parsed.cashBalance !== 'number') {
+      parsed.cashBalance = 0;
+    }
+    if (!Array.isArray(parsed.banks) || parsed.banks.length === 0) {
+      parsed.banks = buildEmptyState().banks;
+    }
+    if (!Array.isArray(parsed.rules)) {
+      parsed.rules = [];
+    }
+    if (!parsed.budgets || typeof parsed.budgets.monthlyLimit !== 'number') {
+      parsed.budgets = { monthlyLimit: 5000000, categoryLimits: {} };
+    }
+    parsed.transactions = Array.isArray(parsed.transactions)
+      ? parsed.transactions.map((tx) => ({
+          ...tx,
+          fundingType: tx.fundingType ?? (tx.bankId === 'cash' ? 'cash' : 'bank'),
+        }))
+      : [];
+
+    if (!parsed.migratedBniBriShopee) {
+      const nowIso = new Date().toISOString();
+      const extraBanks: BankAccount[] = [
+        {
+          id: 'bank_bni_main',
+          bankCode: 'BNI',
+          bankName: 'Bank Negara Indonesia (BNI)',
+          accountMask: '**** 3318',
+          holderName: 'Latifah',
+          balance: 0,
+          autoSyncDaily: false,
+          lastSyncAt: nowIso,
+          accentColor: '#F15A22',
+        },
+        {
+          id: 'bank_bri_main',
+          bankCode: 'BRI',
+          bankName: 'Bank Rakyat Indonesia (BRI)',
+          accountMask: '**** 6042',
+          holderName: 'Latifah',
+          balance: 0,
+          autoSyncDaily: false,
+          lastSyncAt: nowIso,
+          accentColor: '#00529C',
+        },
+        {
+          id: 'bank_shopeepay_daily',
+          bankCode: 'SHOPEEPAY',
+          bankName: 'ShopeePay',
+          accountMask: '0812-****-9104',
+          holderName: 'Latifah',
+          balance: 0,
+          autoSyncDaily: false,
+          lastSyncAt: nowIso,
+          accentColor: '#EE4D2D',
+        },
+      ];
+      for (const extra of extraBanks) {
+        if (!parsed.banks.some((b) => b.bankCode === extra.bankCode)) {
+          parsed.banks.push(extra);
+        }
+      }
+      parsed.migratedBniBriShopee = true;
+      try {
+        fs.writeFileSync(DATA_FILE, JSON.stringify(parsed, null, 2), 'utf8');
+      } catch {
+        // Ignore read-only write failure
       }
     }
-    parsed.migratedBniBriShopee = true;
-    fs.writeFileSync(DATA_FILE, JSON.stringify(parsed, null, 2), 'utf8');
-  }
 
-  return parsed;
+    memoryState = parsed;
+    return parsed;
+  } catch {
+    const fallback = buildEmptyState();
+    memoryState = fallback;
+    return fallback;
+  }
 }
 
 function saveState(state: LedgerState): void {
-  ensureDataDir();
   state.transactions = sortTransactions(state.transactions);
-  fs.writeFileSync(DATA_FILE, JSON.stringify(state, null, 2), 'utf8');
+  memoryState = state;
+  ensureDataDir();
+  try {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(state, null, 2), 'utf8');
+  } catch {
+    // Ignore read-only filesystem errors; memoryState stays updated
+  }
 }
 
 function applyBalanceDelta(
